@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evorise Knowledge: pustaka framework</title>
+<meta name="claude:search" content="Dasbor pustaka framework, teori dan modul metodologi untuk konsultan pembangunan dan keberlanjutan. Pembaca melihat peta jumlah framework per kategori, membaca ringkasan belajar tiap framework, lalu mencari dan menyaring tabel pustaka lengkap. Tampilan krem dengan aksen oranye, grafik batang dan tabel. Knowledge base, framework library, katalog metodologi.">
+<meta name="description" content="Pustaka framework, teori dan modul metodologi Evorise Consulting, tersusun per kategori dengan ringkasan belajar.">
+<style>
+.viz-root{color-scheme:light;--bg:#F6F3EC;--surface-1:#ffffff;--surface-2:#FBF9F4;--line:#E4DED1;--text-primary:#15243B;--text-secondary:#5B6677;--accent:#E2701A;--accent-ink:#A84B08;--neutral:#8792A2;--track:#F0EBE1;--g1:#257de0;--g2:#f47230;--g3:#00b894;--g4:#f2a600;--g5:#ee7fac;--g6:#008a17;--shadow:0 1px 2px rgba(21,36,59,.06),0 8px 24px rgba(21,36,59,.06)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--bg:#0F1826;--surface-1:#182338;--surface-2:#1E2B44;--line:#2C3A55;--text-primary:#EEF1F5;--text-secondary:#A3ADBD;--accent:#F08A3C;--accent-ink:#F5A566;--neutral:#7C879A;--track:#22304A;--g1:#338ced;--g2:#e76624;--g3:#00a888;--g4:#d28e05;--g5:#e24d8b;--g6:#0aac23;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--bg:#0F1826;--surface-1:#182338;--surface-2:#1E2B44;--line:#2C3A55;--text-primary:#EEF1F5;--text-secondary:#A3ADBD;--accent:#F08A3C;--accent-ink:#F5A566;--neutral:#7C879A;--track:#22304A;--g1:#338ced;--g2:#e76624;--g3:#00a888;--g4:#d28e05;--g5:#e24d8b;--g6:#0aac23;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.2}
+h1{font-size:30px}h2{font-size:22px}h3{font-size:17px}
+p{margin:0}a{color:var(--accent-ink)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top::before{content:"";display:block;height:4px;background:var(--accent)}
+.bar{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.brand{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:19px;font-weight:600;white-space:nowrap}
+.brand small{font:500 12px ui-sans-serif,system-ui,sans-serif;color:var(--text-secondary);margin-left:8px;letter-spacing:.02em}
+nav.tabs{display:flex;gap:2px;flex:1;flex-wrap:wrap}
+nav.tabs a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--text-secondary);font-weight:500}
+nav.tabs a:hover{background:var(--surface-2);color:var(--text-primary)}
+nav.tabs a[aria-current="page"]{color:var(--text-primary);background:var(--surface-1);box-shadow:inset 0 -2px 0 var(--accent)}
+.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--text-secondary)}
+.ghost:hover{color:var(--text-primary);border-color:var(--neutral)}
+main{padding:28px 0 64px}
+.view{display:none}.view.on{display:block}
+.lede{color:var(--text-secondary);max-width:74ch;margin-top:8px}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.pad{padding:20px 22px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:24px 0}
+.tile{padding:16px 18px}
+.tile .k{font-size:12.5px;color:var(--text-secondary);font-weight:500}
+.tile .v{font:600 32px/1.15 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin-top:4px;font-variant-numeric:tabular-nums}
+.tile .s{font-size:12.5px;color:var(--text-secondary);margin-top:2px}
+.meter{height:6px;background:var(--track);border-radius:3px;margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--neutral);border-radius:3px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+.stack{display:grid;gap:18px}
+.ctitle{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+.csub{font-size:13px;color:var(--text-secondary);margin-bottom:14px}
+/* daftar batang */
+.bars{display:grid;gap:2px}
+.ghead{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;margin:12px 0 4px}
+.ghead:first-child{margin-top:0}
+.ghead span.n{color:var(--text-secondary);font-weight:500}
+.dot{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+.brow{display:grid;grid-template-columns:minmax(120px,44%) 1fr 34px;gap:10px;align-items:center;padding:5px 6px;border-radius:6px;border:0;background:none;text-align:left;width:100%}
+button.brow:hover,.brow.hov{background:var(--surface-2)}
+.brow .lab{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow .lab b{font-weight:500;color:var(--text-secondary);font-variant-numeric:tabular-nums;margin-right:6px}
+.brow .trk{height:10px;position:relative}
+.brow .trk i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;min-width:2px}
+.brow .val{font-size:13px;color:var(--text-secondary);text-align:right;font-variant-numeric:tabular-nums}
+#tip{position:fixed;z-index:60;pointer-events:none;background:var(--text-primary);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.45;max-width:260px;opacity:0;transition:opacity .08s}
+#tip b{display:block;font-size:13px;margin-bottom:2px}
+/* tabel */
+.tblwrap{overflow:auto;border-radius:12px;border:1px solid var(--line);background:var(--surface-1)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{position:sticky;top:0;background:var(--surface-2);font-weight:600;font-size:12.5px;color:var(--text-secondary);white-space:nowrap;z-index:1}
+th button{background:none;border:0;padding:0;font-weight:600;color:inherit}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover{background:var(--surface-2)}
+.idc{font-variant-numeric:tabular-nums;color:var(--text-secondary);white-space:nowrap;font-size:12.5px}
+.nm{font-weight:500}
+.mut{color:var(--text-secondary)}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--text-secondary);white-space:nowrap;line-height:1.6}
+.badge.a{border-color:var(--text-primary);color:var(--text-primary)}
+.badge.new{border-style:dashed}
+/* kategori */
+.kat{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.side{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto;padding:14px 10px}
+.side h4{margin:12px 8px 4px;font-size:12px;color:var(--text-secondary);font-weight:600;display:flex;gap:8px;align-items:center}
+.side h4:first-child{margin-top:2px}
+.side button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:6px 8px;font-size:13.5px}
+.side button:hover{background:var(--surface-2)}
+.side button[aria-current="true"]{background:var(--surface-2);font-weight:600;box-shadow:inset 3px 0 0 var(--accent)}
+.side button span:last-child{color:var(--text-secondary);font-variant-numeric:tabular-nums;font-weight:400}
+.famsel{display:none;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-1);margin-bottom:14px}
+.crumb{font-size:13px;color:var(--text-secondary);display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.fstat{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 22px;font-size:13.5px;color:var(--text-secondary)}
+.fstat b{color:var(--text-primary);font-variant-numeric:tabular-nums}
+.sec{font:600 12.5px ui-sans-serif,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary);margin:26px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.fw{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.fw .meta{font-size:12.5px;color:var(--text-secondary);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fw .inti{font-size:14.5px}
+.fw ul,.dr ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.fw li::marker,.dr li::marker{color:var(--accent)}
+.fw .foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px}
+label.chk{display:flex;gap:6px;align-items:center;color:var(--text-secondary);cursor:pointer}
+input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
+/* pustaka */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 12px;align-items:center}
+.filters input[type=search]{flex:1 1 240px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-1)}
+.filters select{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-1);max-width:230px}
+.count{font-size:13px;color:var(--text-secondary);margin-bottom:8px}
+#lib .tblwrap{max-height:70vh}
+/* laci */
+#scrim{position:fixed;inset:0;background:rgba(10,16,28,.42);z-index:40;opacity:0;pointer-events:none;transition:opacity .15s}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--surface-1);border-left:1px solid var(--line);z-index:50;transform:translateX(102%);transition:transform .18s ease;overflow:auto;box-shadow:var(--shadow)}
+body.open #scrim{opacity:1;pointer-events:auto}body.open #drawer{transform:none}
+.dr{padding:22px 24px 30px;display:grid;gap:16px}
+.dr .x{justify-self:end}
+.dr dl{display:grid;grid-template-columns:104px 1fr;gap:6px 12px;margin:0;font-size:13.5px}
+.dr dt{color:var(--text-secondary)}.dr dd{margin:0}
+.dr .lbl{font:600 12px ui-sans-serif,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px}
+.btn{display:inline-block;background:var(--text-primary);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:600;font-size:14px}
+.note{font-size:12.5px;color:var(--text-secondary);border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--text-secondary)}
+footer p+p{margin-top:6px}
+@media (max-width:900px){.grid2,.kat{grid-template-columns:1fr}.side{display:none}.famsel{display:block}h1{font-size:25px}.brow{grid-template-columns:minmax(110px,50%) 1fr 30px}}
+@media (max-width:640px){header.top{position:static}.brand small{display:none}.bar{gap:8px;padding-top:8px;padding-bottom:6px}.brand{flex:1}nav.tabs{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto}nav.tabs a{white-space:nowrap}.brow{grid-template-columns:1fr 34px;row-gap:3px}.brow .lab{grid-column:1/-1;white-space:normal}.cards{grid-template-columns:1fr}.pad{padding:16px}.wrap{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="viz-root">
+<header class="top"><div class="wrap bar">
+  <div class="brand">Evorise Knowledge<small>pustaka framework</small></div>
+  <nav class="tabs" aria-label="Bagian">
+    <a href="#ikhtisar" data-v="ikhtisar">Ikhtisar</a>
+    <a href="#kategori" data-v="kategori">Belajar per kategori</a>
+    <a href="#pustaka" data-v="pustaka">Pustaka</a>
+    <a href="#bantuan" data-v="bantuan">Perlu dari Azka</a>
+  </nav>
+  <button class="ghost" id="theme" type="button" aria-label="Ganti mode terang atau gelap">Mode gelap</button>
+</div></header>
+
+<main class="wrap">
+  <p class="lede" id="load">Memuat data…</p>
+  <section class="view" id="v-ikhtisar">
+    <h1>Peta pengetahuan Evorise</h1>
+    <p class="lede" id="lede"></p>
+    <div class="tiles" id="tiles"></div>
+    <div class="grid2">
+      <div class="card pad">
+        <div class="ctitle"><h3>Jumlah framework per keluarga</h3></div>
+        <p class="csub">Dikelompokkan menurut enam kelompok tema. Klik sebuah baris untuk membuka bahan belajarnya.</p>
+        <div class="bars" id="c-fam"></div>
+      </div>
+      <div class="stack">
+        <div class="card pad"><div class="ctitle"><h3>Bentuk sumber</h3></div><p class="csub">Jumlah entri menurut bentuk dokumennya.</p><div class="bars" id="c-form"></div></div>
+        <div class="card pad"><div class="ctitle"><h3>Prioritas baca</h3></div><p class="csub">A dibaca lebih dulu, C hanya pelengkap.</p><div class="bars" id="c-prio"></div></div>
+        <div class="card pad"><div class="ctitle"><h3>Akses</h3></div><p class="csub">Label berbayar atau login masih dugaan, belum diuji satu per satu.</p><div class="bars" id="c-acc"></div></div>
+      </div>
+    </div>
+    <div class="sec">Ringkasan per kelompok</div>
+    <div class="tblwrap"><table id="t-group"></table></div>
+  </section>
+
+  <section class="view" id="v-kategori">
+    <select class="famsel" id="famsel" aria-label="Pilih keluarga"></select>
+    <div class="kat">
+      <aside class="card side" id="side" aria-label="Daftar keluarga"></aside>
+      <div id="fam"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-pustaka">
+    <h1>Pustaka lengkap</h1>
+    <p class="lede">Semua entri dalam satu tabel. Cari, saring, lalu klik baris untuk membuka ringkasan dan tautan sumbernya.</p>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Cari nama, penerbit, isi ringkasan…" aria-label="Cari">
+      <select id="f-group" aria-label="Kelompok"></select>
+      <select id="f-fam" aria-label="Keluarga"></select>
+      <select id="f-form" aria-label="Bentuk"></select>
+      <select id="f-prio" aria-label="Prioritas"></select>
+      <select id="f-acc" aria-label="Akses"></select>
+      <label class="chk"><input type="checkbox" id="f-pts"> Hanya yang punya ringkasan belajar</label>
+    </div>
+    <div class="count" id="count"></div>
+    <div id="lib"><div class="tblwrap"><table id="t-lib"></table></div></div>
+  </section>
+
+  <section class="view" id="v-bantuan">
+    <h1>Yang masih perlu dari Mas Azka</h1>
+    <p class="lede">Hanya yang tidak bisa saya ambil sendiri: dokumen berbayar, materi khusus peserta, atau dokumen yang tidak ditemukan di sumber publik.</p>
+    <div class="tblwrap" style="margin-top:20px"><table id="t-need"></table></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p id="foot1"></p>
+  <p>Data lengkap: <a href="data/frameworks.json">data/frameworks.json</a> dan <a href="data/frameworks.csv">data/frameworks.csv</a>. Tanda "sudah kupelajari" tersimpan di peramban ini saja.</p>
+</div></footer>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Rincian framework" aria-hidden="true"></aside>
+<div id="tip" role="status"></div>
+
+<script type="application/json" id="cfg">/*__CFG__*/</script>
+<script>
+(function(){
+"use strict";
+var DB=JSON.parse(document.getElementById("cfg").textContent), F=[], FAMS=DB.families, GROUPS=DB.groups;
+var famBy={},grpBy={},fwBy={};
+FAMS.forEach(function(f){famBy[f.code]=f});GROUPS.forEach(function(g){grpBy[g.id]=g});
+var $=function(id){return document.getElementById(id)};
+function h(tag,attrs,kids){var e=document.createElement(tag),k;attrs=attrs||{};for(k in attrs){if(attrs[k]==null||attrs[k]===false)continue;if(k==="text")e.textContent=attrs[k];else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}
+ (kids||[]).forEach(function(c){if(c==null)return;e.appendChild(typeof c==="string"?document.createTextNode(c):c)});return e}
+function clear(e){while(e.firstChild)e.removeChild(e.firstChild);return e}
+function count(arr,fn){var n=0;arr.forEach(function(x){if(fn(x))n++});return n}
+function pct(a,b){return b?Math.round(a/b*100):0}
+var OPEN=function(r){return r.access!=="Mungkin berbayar/login"};
+var store={get:function(){try{return JSON.parse(localStorage.getItem("evk-learned")||"[]")}catch(e){return[]}},set:function(a){try{localStorage.setItem("evk-learned",JSON.stringify(a))}catch(e){}}};
+var learned={};store.get().forEach(function(id){learned[id]=1});
+function setLearned(id,on){if(on)learned[id]=1;else delete learned[id];store.set(Object.keys(learned));renderTiles()}
+function dot(g){return h("span",{class:"dot",style:"background:var(--"+g+")"})}
+function famLabel(c){return "F"+c+" "+famBy[c].name}
+
+/* tooltip */
+var tip=$("tip");
+function tipOn(el,fn){function show(ev){clear(tip);fn(tip);tip.style.opacity=1;move(ev)}
+ function move(ev){var x=(ev.clientX||el.getBoundingClientRect().right)+14,y=(ev.clientY||el.getBoundingClientRect().top)+14,w=tip.offsetWidth,hh=tip.offsetHeight;
+  if(x+w>innerWidth-8)x=Math.max(8,x-w-28);if(y+hh>innerHeight-8)y=Math.max(8,y-hh-28);tip.style.left=x+"px";tip.style.top=y+"px"}
+ function hide(){tip.style.opacity=0}
+ el.addEventListener("mouseenter",show);el.addEventListener("mousemove",move);el.addEventListener("mouseleave",hide);el.addEventListener("focus",show);el.addEventListener("blur",hide)}
+function tipRows(t,title,rows){t.appendChild(h("b",{text:title}));rows.forEach(function(r){t.appendChild(h("div",{text:r}))})}
+
+/* ---------- ikhtisar ---------- */
+function renderTiles(){var n=F.length,a=count(F,function(r){return r.prio==="A"}),o=count(F,OPEN),p=count(F,function(r){return r.pts.length}),l=count(F,function(r){return learned[r.id]});
+ var T=[["Framework, teori dan modul",n,GROUPS.length+" kelompok, "+FAMS.length+" keluarga"],["Prioritas A",a,pct(a,n)+"% dari seluruh entri"],["Punya ringkasan belajar",p,"inti dan poin kunci"],["Akses terbuka",o,pct(o,n)+"% bisa dibuka langsung"],["Sudah kupelajari",l,"dari "+p+" ringkasan belajar",pct(l,p)]];
+ var box=clear($("tiles"));T.forEach(function(t){box.appendChild(h("div",{class:"card tile"},[h("div",{class:"k",text:t[0]}),h("div",{class:"v",text:String(t[1])}),h("div",{class:"s",text:t[2]}),t.length>3?h("div",{class:"meter","aria-hidden":"true"},[h("i",{style:"width:"+t[3]+"%"})]):null]))})}
+function barRow(label,code,val,max,color,tipFn,onclick){var row=h(onclick?"button":"div",{class:"brow",type:onclick?"button":null,tabindex:onclick?null:"0",onclick:onclick},[
+  h("span",{class:"lab"},[code?h("b",{text:code}):null,label]),h("span",{class:"trk"},[h("i",{style:"width:"+(val/max*100)+"%;background:"+color})]),h("span",{class:"val",text:String(val)})]);
+ tipOn(row,tipFn);return row}
+function renderOverview(){
+ $("lede").textContent=F.length+" framework, teori dan modul metodologi yang relevan untuk pekerjaan Evorise, tersusun dalam "+FAMS.length+" keluarga. Mulai dari gambaran besar di halaman ini, lalu masuk ke \u201cBelajar per kategori\u201d untuk membaca ringkasannya.";
+ renderTiles();
+ var box=clear($("c-fam")),max=Math.max.apply(null,FAMS.map(function(f){return count(F,function(r){return r.fam===f.code})}));
+ GROUPS.forEach(function(g){var tot=count(F,function(r){return r.group===g.id});
+  box.appendChild(h("div",{class:"ghead"},[dot(g.id),g.name,h("span",{class:"n",text:tot+" entri"})]));
+  g.fams.forEach(function(c){var rows=F.filter(function(r){return r.fam===c});
+   box.appendChild(barRow(famBy[c].name,"F"+c,rows.length,max,"var(--"+g.id+")",function(t){tipRows(t,famLabel(c),[rows.length+" entri","Prioritas A: "+count(rows,function(r){return r.prio==="A"}),"Ringkasan belajar: "+count(rows,function(r){return r.pts.length}),g.name])},function(){location.hash="#kategori-"+c}))})});
+ function simple(id,key,order){var m={};F.forEach(function(r){m[r[key]]=(m[r[key]]||0)+1});var ks=order||Object.keys(m).sort(function(a,b){return m[b]-m[a]}),mx=Math.max.apply(null,ks.map(function(k){return m[k]||0})),b=clear($(id));
+  ks.forEach(function(k){b.appendChild(barRow(key==="prio"?"Prioritas "+k:k,null,m[k]||0,mx,"var(--neutral)",function(t){tipRows(t,key==="prio"?"Prioritas "+k:k,[(m[k]||0)+" entri",pct(m[k]||0,F.length)+"% dari seluruh entri"])},function(){goLib(key,k)}))})}
+ simple("c-form","form");simple("c-prio","prio",["A","B","C"]);simple("c-acc","access");
+ var t=clear($("t-group"));t.appendChild(h("thead",{},[h("tr",{},["Kelompok","Keluarga","Entri","Prioritas A","Ringkasan belajar","Akses terbuka"].map(function(x,i){return h("th",{class:i>0?"num":null,text:x})}))]));
+ var tb=h("tbody");GROUPS.forEach(function(g){var rows=F.filter(function(r){return r.group===g.id});
+  tb.appendChild(h("tr",{class:"click",tabindex:"0",onclick:function(){location.hash="#kategori-"+g.fams[0]}},[h("td",{},[h("span",{style:"display:inline-flex;gap:8px;align-items:center"},[dot(g.id),h("span",{class:"nm",text:g.name})])]),
+   h("td",{class:"num",text:String(g.fams.length)}),h("td",{class:"num",text:String(rows.length)}),h("td",{class:"num",text:String(count(rows,function(r){return r.prio==="A"}))}),h("td",{class:"num",text:String(count(rows,function(r){return r.pts.length}))}),h("td",{class:"num",text:pct(count(rows,OPEN),rows.length)+"%"})]))});
+ t.appendChild(tb)}
+
+/* ---------- kategori ---------- */
+var curFam=null;
+function renderSide(){var s=clear($("side")),sel=clear($("famsel"));
+ GROUPS.forEach(function(g){s.appendChild(h("h4",{},[dot(g.id),g.name]));var og=h("optgroup",{label:g.name});
+  g.fams.forEach(function(c){var n=count(F,function(r){return r.fam===c});
+   s.appendChild(h("button",{type:"button","aria-current":c===curFam?"true":null,onclick:function(){location.hash="#kategori-"+c}},[h("span",{text:famBy[c].name}),h("span",{text:String(n)})]));
+   og.appendChild(h("option",{value:c,selected:c===curFam?"":null,text:famLabel(c)+" ("+n+")"}))});sel.appendChild(og)})}
+function metaLine(r){return [r.pub,r.year?String(r.year):null,r.form].filter(Boolean).join(" \u00b7 ")}
+function prioBadge(r){return h("span",{class:"badge"+(r.prio==="A"?" a":""),title:"Prioritas baca",text:"Prioritas "+r.prio})}
+function fwCard(r){var cb=h("input",{type:"checkbox",checked:learned[r.id]?"":null,onchange:function(e){setLearned(r.id,e.target.checked)}});
+ return h("article",{class:"card fw"},[h("div",{class:"meta"},[h("span",{class:"idc",text:r.id}),prioBadge(r),r.new?h("span",{class:"badge new",text:"Baru"}):null]),
+  h("h3",{text:r.name}),h("div",{class:"meta",text:metaLine(r)}),h("p",{class:"inti",text:r.inti}),h("ul",{},r.pts.map(function(p){return h("li",{text:p})})),
+  h("div",{class:"foot"},[h("label",{class:"chk"},[cb,"Sudah kupelajari"]),h("span",{},[h("a",{href:"#",onclick:function(e){e.preventDefault();openDrawer(r.id)},text:"Rincian"})," \u00b7 ",h("a",{href:r.url,target:"_blank",rel:"noopener",text:OPEN(r)?"Buka sumber":"Halaman sumber"})])])])}
+function renderFam(c){curFam=c;renderSide();var f=famBy[c],g=grpBy[f.group],rows=F.filter(function(r){return r.fam===c}),main=rows.filter(function(r){return r.pts.length}),rest=rows.filter(function(r){return !r.pts.length});
+ main.sort(function(a,b){return a.prio<b.prio?-1:a.prio>b.prio?1:a.id<b.id?-1:1});
+ var box=clear($("fam"));
+ box.appendChild(h("div",{class:"crumb"},[dot(g.id),g.name]));box.appendChild(h("h1",{text:famLabel(c)}));box.appendChild(h("p",{class:"lede",text:f.desc}));
+ box.appendChild(h("div",{class:"fstat"},[h("span",{},[h("b",{text:String(rows.length)})," entri"]),h("span",{},[h("b",{text:String(count(rows,function(r){return r.prio==="A"}))})," prioritas A"]),h("span",{},[h("b",{text:String(main.length)})," ringkasan belajar"]),h("span",{},[h("b",{text:String(count(rows,function(r){return !OPEN(r)}))})," mungkin berbayar"])]));
+ if(main.length){box.appendChild(h("div",{class:"sec",text:"Ringkasan belajar"}));box.appendChild(h("div",{class:"cards"},main.map(fwCard)))}
+ if(rest.length){box.appendChild(h("div",{class:"sec",text:"Sumber pendukung"}));
+  box.appendChild(h("div",{class:"tblwrap"},[h("table",{},[h("thead",{},[h("tr",{},["ID","Sumber","Catatan","Bentuk","Prioritas"].map(function(x){return h("th",{text:x})}))]),
+   h("tbody",{},rest.map(function(r){return h("tr",{class:"click",tabindex:"0",onclick:function(){openDrawer(r.id)}},[h("td",{class:"idc",text:r.id}),h("td",{},[h("div",{class:"nm",text:r.name}),h("div",{class:"mut",text:r.pub})]),h("td",{text:r.inti}),h("td",{text:r.form}),h("td",{text:r.prio})])}))])]))}
+ scrollTo(0,0)}
+
+/* ---------- pustaka ---------- */
+var sort={k:"id",d:1};
+function opt(sel,first,items){clear(sel);sel.appendChild(h("option",{value:"",text:first}));items.forEach(function(i){sel.appendChild(h("option",{value:i[0],text:i[1]}))})}
+function uniq(k){var m={};F.forEach(function(r){m[r[k]]=1});return Object.keys(m).sort()}
+function initFilters(){opt($("f-group"),"Semua kelompok",GROUPS.map(function(g){return [g.id,g.name]}));opt($("f-fam"),"Semua keluarga",FAMS.map(function(f){return [f.code,famLabel(f.code)]}));
+ opt($("f-form"),"Semua bentuk",uniq("form").map(function(x){return [x,x]}));opt($("f-prio"),"Semua prioritas",["A","B","C"].map(function(x){return [x,"Prioritas "+x]}));opt($("f-acc"),"Semua akses",uniq("access").map(function(x){return [x,x]}));
+ ["q","f-group","f-fam","f-form","f-prio","f-acc","f-pts"].forEach(function(id){$(id).addEventListener("input",renderLib)})}
+function goLib(key,val){["f-group","f-fam","f-form","f-prio","f-acc"].forEach(function(id){$(id).value=""});$("q").value="";$("f-pts").checked=false;$({form:"f-form",prio:"f-prio",access:"f-acc"}[key]).value=val;location.hash="#pustaka";renderLib()}
+function renderLib(){var q=$("q").value.trim().toLowerCase(),fg=$("f-group").value,ff=$("f-fam").value,fo=$("f-form").value,fp=$("f-prio").value,fa=$("f-acc").value,pt=$("f-pts").checked;
+ var rows=F.filter(function(r){return (!fg||r.group===fg)&&(!ff||r.fam===ff)&&(!fo||r.form===fo)&&(!fp||r.prio===fp)&&(!fa||r.access===fa)&&(!pt||r.pts.length)&&(!q||(r.id+" "+r.name+" "+r.pub+" "+r.inti+" "+r.use+" "+r.pts.join(" ")).toLowerCase().indexOf(q)>=0)});
+ rows.sort(function(a,b){var x=a[sort.k]==null?"":a[sort.k],y=b[sort.k]==null?"":b[sort.k];return (x<y?-1:x>y?1:a.id<b.id?-1:1)*sort.d});
+ $("count").textContent=rows.length+" dari "+F.length+" entri";
+ var t=clear($("t-lib")),cols=[["id","ID"],["name","Framework atau modul"],["fam","Keluarga"],["form","Bentuk"],["prio","Prioritas"],["access","Akses"],["year","Tahun"]];
+ t.appendChild(h("thead",{},[h("tr",{},cols.map(function(c){return h("th",{class:c[0]==="year"?"num":null,"aria-sort":sort.k===c[0]?(sort.d>0?"ascending":"descending"):null},[h("button",{type:"button",onclick:function(){sort={k:c[0],d:sort.k===c[0]?-sort.d:1};renderLib()},text:c[1]+(sort.k===c[0]?(sort.d>0?" \u2191":" \u2193"):"")})])}))]));
+ t.appendChild(h("tbody",{},rows.map(function(r){return h("tr",{class:"click",tabindex:"0",onclick:function(){openDrawer(r.id)}},[h("td",{class:"idc",text:r.id}),h("td",{},[h("div",{class:"nm",text:r.name}),h("div",{class:"mut",text:r.pub})]),
+  h("td",{},[h("span",{style:"display:inline-flex;gap:7px;align-items:baseline"},[dot(r.group),h("span",{text:famBy[r.fam].name})])]),h("td",{text:r.form}),h("td",{text:r.prio}),h("td",{text:OPEN(r)?"Terbuka":"Mungkin berbayar"}),h("td",{class:"num",text:r.year?String(r.year):"\u2013"})])})));
+ if(!rows.length)t.appendChild(h("tbody",{},[h("tr",{},[h("td",{colspan:"7",class:"mut",text:"Tidak ada entri yang cocok. Longgarkan saringan atau ubah kata kunci."})])]))}
+
+/* ---------- bantuan ---------- */
+function renderNeeds(){var t=clear($("t-need"));t.appendChild(h("thead",{},[h("tr",{},["Yang dibutuhkan","Kenapa tidak bisa saya ambil","Prioritas","Entri terkait"].map(function(x){return h("th",{text:x})}))]));
+ t.appendChild(h("tbody",{},DB.needs.map(function(n){return h("tr",{},[h("td",{class:"nm",text:n.item}),h("td",{text:n.why}),h("td",{text:n.prio}),h("td",{},[n.ref&&fwBy[n.ref]?h("a",{href:"#",onclick:function(e){e.preventDefault();openDrawer(n.ref)},text:n.ref}):"\u2013"])])})))}
+
+/* ---------- laci rincian ---------- */
+var lastFocus=null;
+function openDrawer(id){var r=fwBy[id],g=grpBy[r.group],d=clear($("drawer"));lastFocus=document.activeElement;
+ var cb=h("input",{type:"checkbox",checked:learned[r.id]?"":null,onchange:function(e){setLearned(r.id,e.target.checked)}});
+ var x=h("button",{class:"ghost x",type:"button",onclick:closeDrawer,text:"Tutup"});
+ d.appendChild(h("div",{class:"dr"},[x,h("div",{class:"crumb"},[dot(g.id),g.name+" \u00b7 "+famLabel(r.fam)]),h("h2",{text:r.name}),
+  h("div",{},[h("div",{class:"lbl",text:"Inti"}),h("p",{text:r.inti})]),
+  r.pts.length?h("div",{},[h("div",{class:"lbl",text:"Poin kunci"}),h("ul",{},r.pts.map(function(p){return h("li",{text:p})}))]):null,
+  h("div",{},[h("div",{class:"lbl",text:"Kegunaan"}),h("p",{text:r.use})]),
+  h("dl",{},[h("dt",{text:"ID"}),h("dd",{text:r.id}),h("dt",{text:"Penerbit"}),h("dd",{text:r.pub}),h("dt",{text:"Tahun"}),h("dd",{text:r.year?String(r.year):"Belum dipastikan"}),h("dt",{text:"Bentuk"}),h("dd",{text:r.form}),h("dt",{text:"Prioritas"}),h("dd",{text:r.prio}),h("dt",{text:"Akses"}),h("dd",{text:r.access}),h("dt",{text:"Status baca"}),h("dd",{text:r.status})]),
+  h("div",{style:"display:flex;gap:14px;align-items:center;flex-wrap:wrap"},[h("a",{class:"btn",href:r.url,target:"_blank",rel:"noopener",text:OPEN(r)?"Buka sumber":"Buka halaman sumber"}),h("label",{class:"chk"},[cb,"Sudah kupelajari"])]),
+  h("p",{class:"note",text:DB.meta.note})]));
+ document.body.classList.add("open");$("drawer").setAttribute("aria-hidden","false");x.focus()}
+function closeDrawer(){document.body.classList.remove("open");$("drawer").setAttribute("aria-hidden","true");if(curView==="kategori"&&curFam)renderFam(curFam);if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+$("scrim").addEventListener("click",closeDrawer);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("open"))closeDrawer();
+ if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("tr.click")){e.preventDefault();e.target.click()}});
+
+/* ---------- rute & tema ---------- */
+var curView=null;
+function route(){var p=(location.hash||"#ikhtisar").slice(1),m=/^kategori(?:-(\d\d))?$/.exec(p),v=m?"kategori":(["ikhtisar","pustaka","bantuan"].indexOf(p)>=0?p:"ikhtisar");curView=v;
+ Array.prototype.forEach.call(document.querySelectorAll(".view"),function(s){s.classList.toggle("on",s.id==="v-"+v)});
+ Array.prototype.forEach.call(document.querySelectorAll("nav.tabs a"),function(a){if(a.getAttribute("data-v")===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(v==="kategori")renderFam(m[1]&&famBy[m[1]]?m[1]:(curFam||"01"));if(v==="pustaka")renderLib();if(v==="ikhtisar")renderTiles()}
+$("famsel").addEventListener("change",function(e){location.hash="#kategori-"+e.target.value});
+var root=document.documentElement,tb=$("theme");
+function isDark(){var t=root.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+function label(){tb.textContent=isDark()?"Mode terang":"Mode gelap"}
+try{var saved=localStorage.getItem("evk-theme");if(saved)root.setAttribute("data-theme",saved)}catch(e){}
+tb.addEventListener("click",function(){var n=isDark()?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("evk-theme",n)}catch(e){}label()});label();
+$("foot1").textContent="Diperbarui "+DB.meta.updated+". "+DB.meta.note;
+var FIDS=["q","f-group","f-fam","f-form","f-prio","f-acc"],hot=window.claude&&window.claude.hot;
+function start(){F.forEach(function(r){fwBy[r.id]=r});$("load").style.display="none";renderOverview();initFilters();renderNeeds();addEventListener("hashchange",route);route();
+ if(hot&&hot.snapshot)hot.snapshot(function(){return {f:FIDS.map(function(i){return $(i).value}),p:$("f-pts").checked}});
+ if(hot&&hot.ready)hot.ready(function(d){if(d&&d.f){FIDS.forEach(function(i,n){$(i).value=d.f[n]||""});$("f-pts").checked=!!d.p;renderLib()}})}
+fetch("data/frameworks.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){F=d;start()}).catch(function(){$("load").textContent="Data tidak bisa dimuat. Buka halaman ini lewat alamat web (bukan berkas lokal), atau muat ulang."});
+})();
+</script>
+</body>
+</html>
