@@ -14,6 +14,7 @@ from rows_b6 import R6, STATUS6, USE6
 from rows_b7 import R7, STATUS7, USE7, SUM7
 from rows_b8 import R8, STATUS8, USE8, SUM8
 from rows_b9 import STATUS9, USE9, SUM9
+from rows_b10 import R10
 
 rows, cnt = [], {}
 for (fam, name, use, form, pub, year, prio, access, url) in R1:
@@ -24,7 +25,7 @@ for (fam, name, use, form, pub, year, prio, access, url) in R1:
         url, access = U1[fid]
     rows.append(dict(id=fid, fam=fam, name=name, use=G1.get(fid, use), form=form, pub=pub, year=year,
                      prio=prio, access=access, status="Katalog saja", url=url, inti=inti, pts=pts, new=False))
-for src_rows, is_new in ((R2, False), (R3, False), (R4, True), (R5, True), (R6, True), (R7, True), (R8, True)):
+for src_rows, is_new in ((R2, False), (R3, False), (R4, True), (R5, True), (R6, True), (R7, True), (R8, True), (R10, True)):
     for (fid, name, use, form, pub, year, prio, access, url, inti, pts) in src_rows:
         status = STATUS4.get(fid, "Fakta kunci diekstrak" if fid == "FW-25-06" else "Katalog saja")
         rows.append(dict(id=fid, fam=fid.split("-")[1], name=name, use=use, form=form, pub=pub, year=year, prio=prio,

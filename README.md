@@ -11,7 +11,7 @@ Pustaka framework, teori dan modul metodologi untuk pekerjaan Evorise Consulting
 | `data/frameworks.csv` | Data yang sama untuk dibuka di Excel atau Google Sheets |
 | `src/` | Sumber data dan skrip perakit |
 
-Cakupan saat ini: 345 entri dalam 25 keluarga dan 6 kelompok.
+Cakupan saat ini: 347 entri dalam 25 keluarga dan 6 kelompok.
 
 ## Memperbarui
 
