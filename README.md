@@ -11,11 +11,11 @@ Pustaka framework, teori dan modul metodologi untuk pekerjaan Evorise Consulting
 | `data/frameworks.csv` | Data yang sama untuk dibuka di Excel atau Google Sheets |
 | `src/` | Sumber data dan skrip perakit |
 
-Cakupan saat ini: 269 entri dalam 25 keluarga dan 6 kelompok. 149 entri punya ringkasan belajar (inti dan poin kunci).
+Cakupan saat ini: 296 entri dalam 25 keluarga dan 6 kelompok.
 
 ## Memperbarui
 
-1. Ubah atau tambah entri di `src/rows_b1.py`, `src/rows_b2.py`, `src/rows_b3.py`. Ringkasan untuk 109 entri pertama ada di `src/sum_b1.py`.
+1. Ubah atau tambah entri di `src/rows_b1.py`, `src/rows_b2.py`, `src/rows_b3.py`, `src/rows_b4.py`. Ringkasan untuk 109 entri pertama ada di `src/sum_b1.py`.
 2. Jalankan `python3 src/build.py`. Skrip menolak ID ganda, URL ganda, nomor urut yang bolong, dan nama proyek di teks.
 3. Commit dan push. GitHub Pages menayangkan ulang sendiri.
 
