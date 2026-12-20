@@ -10,6 +10,7 @@ from rows_b2 import R2
 from rows_b3 import R3, GROUPS, FAM
 from rows_b4 import R4, USE4, STATUS4, NEEDS
 from rows_b5 import R5, SUM5, URL5, USE5, STATUS5
+from rows_b6 import R6, STATUS6
 
 rows, cnt = [], {}
 for (fam, name, use, form, pub, year, prio, access, url) in R1:
@@ -20,7 +21,7 @@ for (fam, name, use, form, pub, year, prio, access, url) in R1:
         url, access = U1[fid]
     rows.append(dict(id=fid, fam=fam, name=name, use=G1.get(fid, use), form=form, pub=pub, year=year,
                      prio=prio, access=access, status="Katalog saja", url=url, inti=inti, pts=pts, new=False))
-for src_rows, is_new in ((R2, False), (R3, False), (R4, True), (R5, True)):
+for src_rows, is_new in ((R2, False), (R3, False), (R4, True), (R5, True), (R6, True)):
     for (fid, name, use, form, pub, year, prio, access, url, inti, pts) in src_rows:
         status = STATUS4.get(fid, "Fakta kunci diekstrak" if fid == "FW-25-06" else "Katalog saja")
         rows.append(dict(id=fid, fam=fid.split("-")[1], name=name, use=use, form=form, pub=pub, year=year, prio=prio,
@@ -29,7 +30,7 @@ for src_rows, is_new in ((R2, False), (R3, False), (R4, True), (R5, True)):
 for r in rows:
     i = r["id"]
     r["use"] = USE5.get(i, USE4.get(i, r["use"]))
-    r["status"] = STATUS5.get(i, r["status"])
+    r["status"] = STATUS6.get(i, STATUS5.get(i, r["status"]))
     if i in SUM5:
         r["inti"], r["pts"] = SUM5[i]
     if i in URL5:

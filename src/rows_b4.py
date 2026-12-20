@@ -87,7 +87,6 @@ STATUS4 = {"FW-19-16": "Sudah dibaca penuh"}
 NEEDS = [
  ("Materi pelatihan MSD Springfield Centre", "Hanya untuk peserta pelatihan", "FW-05-08", "B"),
  ("Dokumen lengkap Panduan SROI untuk PROPER", "Yang masuk baru dek sosialisasi 25 slide", "FW-19-16", "B"),
- ("Enam sumber MEL yang belum ketemu tautan resminya", "UNDG RBM Handbook, Strategy Testing (The Asia Foundation), checklist Utilization-Focused Evaluation, rubrik evaluasi, panduan mixed methods Bamberger, Permen PPN tentang pedoman evaluasi. Saya cari lagi; kirim bila Mas Azka punya", "", "B"),
  ("ISO 14044 (persyaratan dan pedoman LCA)", "Standar berbayar; pratinjau ISO 14040 sudah masuk", "FW-20-18", "C"),
  ("ISO 26000 (teks lengkap)", "Standar berbayar; pratinjau resmi 14 halaman sudah masuk", "FW-19-17", "C"),
  ("IFRS S1 dan S2 (teks standar lengkap)", "Perlu akun IFRS; panduan PwC dan materi pelatihan ISSB sudah masuk", "FW-18-19", "C"),
