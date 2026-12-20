@@ -15,7 +15,7 @@ Cakupan saat ini: 347 entri dalam 25 keluarga dan 6 kelompok.
 
 ## Memperbarui
 
-1. Ubah atau tambah entri di `src/rows_b1.py`, `src/rows_b2.py`, `src/rows_b3.py`, `src/rows_b4.py`, `src/rows_b5.py`, `src/rows_b6.py`, `src/rows_b7.py`, `src/rows_b8.py`. Ringkasan untuk 109 entri pertama ada di `src/sum_b1.py`.
+1. Ubah atau tambah entri di `src/rows_b1.py`, `src/rows_b2.py`, `src/rows_b3.py`, `src/rows_b4.py`, `src/rows_b5.py`, `src/rows_b6.py`, `src/rows_b7.py`, `src/rows_b8.py`, `src/rows_b9.py` (catatan baca putaran 10), `src/rows_b10.py`. Ringkasan untuk 109 entri pertama ada di `src/sum_b1.py`.
 2. Jalankan `python3 src/build.py`. Skrip menolak ID ganda, URL ganda, nomor urut yang bolong, dan nama proyek di teks.
 3. Commit dan push. GitHub Pages menayangkan ulang sendiri.
 
