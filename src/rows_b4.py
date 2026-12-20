@@ -90,7 +90,4 @@ NEEDS = [
  ("ISO 26000 (teks lengkap)", "Standar berbayar; pratinjau resmi 14 halaman sudah masuk", "FW-19-17", "C"),
  ("IFRS S1 dan S2 (teks standar lengkap)", "Perlu akun IFRS; panduan PwC dan materi pelatihan ISSB sudah masuk", "FW-18-19", "C"),
  ("Capacity WORKS (buku GIZ)", "Buku berbayar; kerangka orientasi GIZ sudah masuk", "FW-02-13", "C"),
- ("DAMA-DMBOK", "Buku berbayar", "FW-21-05", "C"),
- ("Elkington, triple bottom line (HBR)", "Kemungkinan di balik paywall HBR", "FW-17-20", "C"),
- ("Suchman 1995, Managing Legitimacy", "ResearchGate mungkin minta login", "FW-17-19", "C"),
 ]
