@@ -13,6 +13,7 @@ from rows_b5 import R5, SUM5, URL5, USE5, STATUS5
 from rows_b6 import R6, STATUS6, USE6
 from rows_b7 import R7, STATUS7, USE7, SUM7
 from rows_b8 import R8, STATUS8, USE8, SUM8
+from rows_b9 import STATUS9, USE9, SUM9
 
 rows, cnt = [], {}
 for (fam, name, use, form, pub, year, prio, access, url) in R1:
@@ -31,14 +32,16 @@ for src_rows, is_new in ((R2, False), (R3, False), (R4, True), (R5, True), (R6, 
 
 for r in rows:
     i = r["id"]
-    r["use"] = USE8.get(i, USE7.get(i, USE6.get(i, USE5.get(i, USE4.get(i, r["use"])))))
-    r["status"] = STATUS8.get(i, STATUS7.get(i, STATUS6.get(i, STATUS5.get(i, r["status"]))))
+    r["use"] = USE9.get(i, USE8.get(i, USE7.get(i, USE6.get(i, USE5.get(i, USE4.get(i, r["use"]))))))
+    r["status"] = STATUS9.get(i, STATUS8.get(i, STATUS7.get(i, STATUS6.get(i, STATUS5.get(i, r["status"])))))
     if i in SUM5:
         r["inti"], r["pts"] = SUM5[i]
     if i in SUM7:
         r["inti"], r["pts"] = SUM7[i]
     if i in SUM8:
         r["inti"], r["pts"] = SUM8[i]
+    if i in SUM9:
+        r["inti"], r["pts"] = SUM9[i]
     if i in URL5:
         r["url"], r["access"] = URL5[i]
 assert (set(USE4) | set(USE5) | set(STATUS5) | set(SUM5) | set(URL5)) <= {r["id"] for r in rows}
