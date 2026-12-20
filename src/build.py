@@ -10,7 +10,7 @@ from rows_b2 import R2
 from rows_b3 import R3, GROUPS, FAM
 from rows_b4 import R4, USE4, STATUS4, NEEDS
 from rows_b5 import R5, SUM5, URL5, USE5, STATUS5
-from rows_b6 import R6, STATUS6
+from rows_b6 import R6, STATUS6, USE6
 
 rows, cnt = [], {}
 for (fam, name, use, form, pub, year, prio, access, url) in R1:
@@ -29,7 +29,7 @@ for src_rows, is_new in ((R2, False), (R3, False), (R4, True), (R5, True), (R6, 
 
 for r in rows:
     i = r["id"]
-    r["use"] = USE5.get(i, USE4.get(i, r["use"]))
+    r["use"] = USE6.get(i, USE5.get(i, USE4.get(i, r["use"])))
     r["status"] = STATUS6.get(i, STATUS5.get(i, r["status"]))
     if i in SUM5:
         r["inti"], r["pts"] = SUM5[i]
