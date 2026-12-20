@@ -262,7 +262,7 @@ function renderSide(){var s=clear($("side")),sel=clear($("famsel"));
 function metaLine(r){return [r.pub,r.year?String(r.year):null,r.form].filter(Boolean).join(" \u00b7 ")}
 function prioBadge(r){return h("span",{class:"badge"+(r.prio==="A"?" a":""),title:"Prioritas baca",text:"Prioritas "+r.prio})}
 function fwCard(r){var cb=h("input",{type:"checkbox",checked:learned[r.id]?"":null,onchange:function(e){setLearned(r.id,e.target.checked)}});
- return h("article",{class:"card fw"},[h("div",{class:"meta"},[h("span",{class:"idc",text:r.id}),prioBadge(r),r.new?h("span",{class:"badge new",text:"Baru"}):null]),
+ return h("article",{class:"card fw"},[h("div",{class:"meta"},[h("span",{class:"idc",text:r.id}),prioBadge(r),r.status!=="Katalog saja"?h("span",{class:"badge a",title:"Status baca",text:r.status}):null,r.new?h("span",{class:"badge new",text:"Baru"}):null]),
   h("h3",{text:r.name}),h("div",{class:"meta",text:metaLine(r)}),h("p",{class:"inti",text:r.inti}),h("ul",{},r.pts.map(function(p){return h("li",{text:p})})),
   h("div",{class:"foot"},[h("label",{class:"chk"},[cb,"Sudah kupelajari"]),h("span",{},[h("a",{href:"#",onclick:function(e){e.preventDefault();openDrawer(r.id)},text:"Rincian"})," \u00b7 ",h("a",{href:r.url,target:"_blank",rel:"noopener",text:OPEN(r)?"Buka sumber":"Halaman sumber"})])])])}
 function renderFam(c){curFam=c;renderSide();var f=famBy[c],g=grpBy[f.group],rows=F.filter(function(r){return r.fam===c}),main=rows.filter(function(r){return r.pts.length}),rest=rows.filter(function(r){return !r.pts.length});

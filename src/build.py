@@ -9,6 +9,7 @@ from sum_b1 import S1, G1, U1
 from rows_b2 import R2
 from rows_b3 import R3, GROUPS, FAM
 from rows_b4 import R4, USE4, STATUS4, NEEDS
+from rows_b5 import R5, SUM5, URL5, USE5, STATUS5
 
 rows, cnt = [], {}
 for (fam, name, use, form, pub, year, prio, access, url) in R1:
@@ -19,15 +20,21 @@ for (fam, name, use, form, pub, year, prio, access, url) in R1:
         url, access = U1[fid]
     rows.append(dict(id=fid, fam=fam, name=name, use=G1.get(fid, use), form=form, pub=pub, year=year,
                      prio=prio, access=access, status="Katalog saja", url=url, inti=inti, pts=pts, new=False))
-for src_rows, is_new in ((R2, False), (R3, False), (R4, True)):
+for src_rows, is_new in ((R2, False), (R3, False), (R4, True), (R5, True)):
     for (fid, name, use, form, pub, year, prio, access, url, inti, pts) in src_rows:
         status = STATUS4.get(fid, "Fakta kunci diekstrak" if fid == "FW-25-06" else "Katalog saja")
         rows.append(dict(id=fid, fam=fid.split("-")[1], name=name, use=use, form=form, pub=pub, year=year, prio=prio,
                          access=access, status=status, url=url, inti=inti, pts=pts, new=is_new))
 
 for r in rows:
-    r["use"] = USE4.get(r["id"], r["use"])
-assert set(USE4) <= {r["id"] for r in rows}
+    i = r["id"]
+    r["use"] = USE5.get(i, USE4.get(i, r["use"]))
+    r["status"] = STATUS5.get(i, r["status"])
+    if i in SUM5:
+        r["inti"], r["pts"] = SUM5[i]
+    if i in URL5:
+        r["url"], r["access"] = URL5[i]
+assert (set(USE4) | set(USE5) | set(STATUS5) | set(SUM5) | set(URL5)) <= {r["id"] for r in rows}
 
 # pemeriksaan
 ids = [r["id"] for r in rows]; urls = [r["url"] for r in rows]
@@ -58,7 +65,7 @@ with open(os.path.join(ROOT, "data", "frameworks.csv"), "w", newline="") as f:
         w.writerow([r["id"], gname[r["group"]], f"F{r['fam']} {FAM[r['fam']][0]}", r["name"], r["use"], r["inti"], " | ".join(r["pts"]),
                     r["form"], r["pub"], r["year"] or "", r["prio"], r["access"], r["status"], r["url"]])
 cfg = dict(meta=dict(updated="2026-12-21", total=len(rows),
-                     note="Ringkasan ditulis dari pengetahuan umum Claude tentang tiap framework, belum dari pembacaan penuh sumbernya. Cek sumber asli sebelum mengutip."),
+                     note="Ringkasan ditulis dari pengetahuan umum Claude tentang tiap framework, kecuali entri berstatus dibaca penuh atau dibaca sebagian, yang ditulis dari sumbernya. Cek sumber asli sebelum mengutip."),
            groups=[dict(id=g, name=n, fams=fs) for g, n, fs in GROUPS],
            families=[dict(code=f, name=FAM[f][0], desc=FAM[f][1], group=fam_of[f]) for f in sorted(FAM)],
            needs=[dict(item=a, why=b, ref=c, prio=d) for a, b, c, d in NEEDS])
