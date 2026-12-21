@@ -25,7 +25,7 @@ Settings → Pages → Source: Deploy from a branch → Branch `main`, folder `/
 
 ## Catatan mutu
 
-- Ringkasan ditulis dari pengetahuan umum tentang tiap framework, kecuali entri berstatus "Sudah dibaca penuh" atau "Dibaca sebagian". Cek sumber asli sebelum mengutip.
+- Ringkasan ditulis dari pengetahuan umum tentang tiap framework, kecuali entri berstatus "Sudah dibaca penuh" atau "Dibaca sebagian" (teks dibaca langsung) dan "Fakta kunci diekstrak" (ringkasan mesin atas dokumen; angka perlu dicek ke sumber). Cek sumber asli sebelum mengutip.
 - Tautan diambil dari hasil pencarian dan belum dibuka satu per satu.
 - Label "Mungkin berbayar/login" masih dugaan.
 - Tahun dikosongkan bila belum pasti.

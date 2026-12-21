@@ -13,7 +13,7 @@ from rows_b5 import R5, SUM5, URL5, USE5, STATUS5
 from rows_b6 import R6, STATUS6, USE6
 from rows_b7 import R7, STATUS7, USE7, SUM7
 from rows_b8 import R8, STATUS8, USE8, SUM8
-from rows_b9 import STATUS9, USE9, SUM9
+from rows_b9 import STATUS9, USE9, SUM9, YEAR9, NAME9
 from rows_b10 import R10
 
 rows, cnt = [], {}
@@ -43,6 +43,8 @@ for r in rows:
         r["inti"], r["pts"] = SUM8[i]
     if i in SUM9:
         r["inti"], r["pts"] = SUM9[i]
+    r["year"] = YEAR9.get(i, r["year"])
+    r["name"] = NAME9.get(i, r["name"])
     if i in URL5:
         r["url"], r["access"] = URL5[i]
 assert (set(USE4) | set(USE5) | set(STATUS5) | set(SUM5) | set(URL5)) <= {r["id"] for r in rows}
